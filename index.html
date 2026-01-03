@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOGGI Online Registration</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .logo img {
+        max-width: 100px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 16px;
+        color: #555;
+        margin-top: 0;
+    }
+
+    .program-info {
+        background: #eaf2ff;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .submit-btn {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        background: #25D366;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .submit-btn:hover {
+        background: #1ebe5d;
+    }
+
+    .payment {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+
+    .payment h3 {
+        margin-top: 0;
+        color: #856404;
+        text-align: center;
+    }
+
+    .payment p {
+        margin: 5px 0;
+        font-weight: bold;
+    }
+
+    .proof {
+        margin-top: 15px;
+    }
+
+    .note {
+        font-size: 14px;
+        color: #444;
+        margin-top: 10px;
+    }
+
+    .footer {
+        text-align: center;
+        font-size: 13px;
+        color: #777;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGO AREA -->
+    <div class="logo">
+        <!-- Replace logo.png with your logo file if you have one -->
+        <img src="https://via.placeholder.com/100" alt="HOGGI Logo">
+    </div>
+
+    <h1>HOGGI</h1>
+    <h2>House of God Intercrashall</h2>
+
+    <!-- PROGRAM INFO -->
+    <div class="program-info">
+        📅 <br>
+        Program Date: <br>
+        <strong>1 – 14 January 2026</strong><br><br>
+        📍 Venue: <strong>HOGGI</strong>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <label>Full Name</label>
+    <input type="text" id="fullname" placeholder="Enter your full name">
+
+    <label>Who told you about the program?</label>
+    <input type="text" id="referrer" placeholder="Name / Group / Church">
+
+    <button class="submit-btn" onclick="sendToWhatsApp()">
+        Submit Registration via WhatsApp
+    </button>
+
+    <!-- PAYMENT SECTION -->
+    <div class="payment">
+        <h3>⚠ IMPORTANT PAYMENT INFORMATION</h3>
+        <p>Account Number: 9151947170</p>
+        <p>Account Name: Reuben Chidi Fredrick</p>
+        <p>Bank: OPay</p>
+    </div>
+
+    <!-- PAYMENT PROOF -->
+    <div class="proof">
+        <label>Upload Payment Proof (Optional)</label>
+        <input type="file">
+        <div class="note">
+            📌 Payment proof can be sent via WhatsApp.<br>
+            📌 Admin may request Google Drive upload if needed.
+        </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="note">
+        ✅ After payment, contact the church WhatsApp line for confirmation:<br>
+        <strong>📞 09151947170</strong>
+    </div>
+
+    <div class="footer">
+        © 2026 HOGGI | Online Registration System
+    </div>
+
+</div>
+
+<script>
+function sendToWhatsApp() {
+    var name = document.getElementById("fullname").value;
+    var ref = document.getElementById("referrer").value;
+
+    if (name === "" || ref === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    var message =
+        "HOGGI PROGRAM REGISTRATION%0A%0A" +
+        "Full Name: " + name + "%0A" +
+        "Referred By: " + ref + "%0A%0A" +
+        "Program Date: 1–14 January 2026%0A" +
+        "Venue: HOGGI";
+
+    var phone = "2349151947170"; // Nigeria format
+    var url = "https://wa.me/" + phone + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
